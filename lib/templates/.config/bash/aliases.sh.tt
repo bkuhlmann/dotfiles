@@ -44,10 +44,10 @@ alias drt="docker tag"
 alias dutia='duti $HOME/.config/duti/configuration.duti'
 
 # Section: https://eza.rocks:[Eza]
-alias x1="eza --oneline --all --group-directories-first"
+alias x1="eza --long --only-files --no-time --no-user --no-permissions --no-filesize"
 alias x="eza --all --all --long --header --group --group-directories-first --time-style long-iso --git"
-alias xt="eza --tree --all --group-directories-first --ignore-glob '*.git' --git-ignore"
-alias xtv="eza --tree --all --group-directories-first --ignore-glob '*.git'"
+alias xt="eza --tree --all --long --group-directories-first --ignore-glob '*.git' --git-ignore"
+alias xtv="eza --tree --all --long --group-directories-first --ignore-glob '*.git'"
 
 # Section: https://github.com/Schniz/fnm:[Fast Node Manager]
 alias js="fnm"
