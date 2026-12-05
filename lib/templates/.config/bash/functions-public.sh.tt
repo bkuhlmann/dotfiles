@@ -1,5 +1,48 @@
 #! /usr/bin/env bash
 
+#-------------------------------------------------------#
+# Section: link:https://github.com/FiloSottile/age[Age] #
+#-------------------------------------------------------#
+
+# Label: Age Generate
+# Description: Generates private and public key.
+# Parameters: $1 (optional): File name. Default: host name.
+ageg() {
+  local root="$XDG_CONFIG_HOME/age"
+  local path="$root/${1:-$(hostname)}.txt"
+
+  mkdir -p "$root" && chmod 700 "$root"
+  age-keygen --output "$path"
+  printf "%s\n" "Created: $path."
+}
+
+# Label: Age Encrypt
+# Description: Encrypt a file.
+# Parameters: $1 (required): File path, $1 (optional): Key path. Default: XDG host name.
+agee() {
+  local file_path="$1"
+  local key_path="${2:-$XDG_CONFIG_HOME/age/$(hostname).txt}"
+
+  content="$(awk '/^# public key:/ { print $4; exit }' "$key_path")"
+  output_path="$file_path.age"
+
+  age --recipient "$content" --output "$output_path" "$file_path"
+  printf "%s\n" "Created: $output_path."
+}
+
+# Label: Age Decrypt
+# Description: Decrypt a file.
+# Parameters: $1 (required): File path, $1 (optional): Key path. Default: XDG host name.
+aged() {
+  local file_path="$1"
+  local key_path="${2:-$XDG_CONFIG_HOME/age/$(hostname).txt}"
+
+  output_path="${file_path%.*}"
+
+  age --decrypt --identity "$key_path" --output "$output_path" "$file_path"
+  printf "%s\n" "Created: $output_path."
+}
+
 #-----------------------------------------------------#
 # Section: link:https://asciidoctor.org[ASCII Doctor] #
 #-----------------------------------------------------#
