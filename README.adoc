@@ -54,7 +54,7 @@ To install, run:
 ----
 git clone https://github.com/bkuhlmann/dotfiles.git
 cd dotfiles
-git checkout 58.2.0
+git checkout 58.3.0
 ----
 
 == Upgrade
@@ -170,10 +170,10 @@ dutia = 'duti $HOME/.config/duti/configuration.duti'
 ==== https://eza.rocks:[Eza]
 
 ....
-x1 = "eza --oneline --all --group-directories-first"
+x1 = "eza --long --only-files --no-time --no-user --no-permissions --no-filesize"
 x = "eza --all --all --long --header --group --group-directories-first --time-style long-iso --git"
-xt = "eza --tree --all --group-directories-first --ignore-glob '*.git' --git-ignore"
-xtv = "eza --tree --all --group-directories-first --ignore-glob '*.git'"
+xt = "eza --tree --all --long --group-directories-first --ignore-glob '*.git' --git-ignore"
+xtv = "eza --tree --all --long --group-directories-first --ignore-glob '*.git'"
 ....
 
 ==== https://github.com/Schniz/fnm:[Fast Node Manager]
@@ -396,6 +396,7 @@ key = "open /Applications/Utilities/Keychain\ Access.app"
 ping = "gping"
 speed = "networkQuality"
 sshe = '$EDITOR $HOME/.ssh/config'
+sshd = "ssh-keygen -R"
 top = "htop"
 ....
 
@@ -555,6 +556,14 @@ tsr = "tmux rename-session -t"
 ....
 
 === Functions
+
+==== link:https://github.com/FiloSottile/age[Age]
+
+....
+ageg = Age Generate - Generates private and public key.
+agee = Age Encrypt - Encrypt a file.
+aged = Age Decrypt - Decrypt a file.
+....
 
 ==== link:https://asciidoctor.org[ASCII Doctor]
 
